@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GNI Software — Müştəri məmnuniyyəti sorğusu</title>
+<style>
+:root{--ink:#14202e;--muted:#5b6776;--line:#dde3ea;--bg:#f4f6f9;--card:#fff;--accent:#1b4b8f;--soft:#e8eff9;--warn:#b5471b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.preview{background:#fff4e0;color:#7a4b00;font-size:13px;text-align:center;padding:6px 12px}
+.top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+.top-in{max-width:760px;margin:0 auto;padding:12px 20px 10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:15px}
+.brand span{color:var(--muted);font-weight:400}
+.langs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.langs button{font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border:0;background:#fff;color:var(--muted);cursor:pointer}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button.on{background:var(--accent);color:#fff}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.steptxt{font-size:13px;color:var(--muted);margin-top:6px;min-height:19px}
+main{max-width:760px;margin:0 auto;padding:24px 20px 120px}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px}
+h2{font-size:22px;line-height:1.3;margin:0 0 4px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 20px}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:6px;padding:4px 10px;margin-bottom:14px}
+.notice{background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin:16px 0}
+.notice strong{display:block;margin-bottom:4px}
+.legend-box{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin-bottom:14px}
+.q.err{border-color:var(--warn)}
+.qt{font-weight:600;margin-bottom:4px}
+.qh{font-size:13px;color:var(--muted);margin-bottom:10px}
+.req{color:var(--warn)}
+label.f{display:block;font-weight:600;margin:14px 0 0}
+label.f:first-of-type{margin-top:0}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{border-color:#b9c4d2}
+.opt input{margin:4px 0 0;accent-color:var(--accent);flex:none}
+.opt.on{border-color:var(--accent);background:var(--soft)}
+.scale{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scale button{min-width:42px;height:40px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;color:var(--ink);cursor:pointer}
+.scale button:hover{border-color:#b9c4d2}
+.scale button.na{font-size:13px;color:var(--muted)}
+.scale button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nps-legend{display:flex;justify-content:space-between;max-width:530px;font-size:12px;color:var(--muted);margin-top:4px}
+.row{padding:14px 0 6px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:4px}
+.note-btn{background:none;border:0;padding:8px 0 2px;color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
+.note-btn:hover{text-decoration:underline}
+textarea,input[type=text]{display:block;width:100%;font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;resize:vertical;background:#fff}
+textarea:focus,input[type=text]:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+.errmsg{color:var(--warn);font-size:14px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5}
+.bar-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{font:inherit;font-weight:600;padding:11px 24px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn:disabled{opacity:.55;cursor:default}
+.summary{list-style:none;padding:0;margin:16px 0}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.summary li span:last-child{color:var(--muted);white-space:nowrap}
+.done{text-align:center;padding:56px 0 0}
+.done svg{width:64px;height:64px;margin-bottom:12px}
+@media (max-width:480px){.brand span{display:none}}
+</style>
+</head>
+<body>
+<div class="preview" id="preview" hidden></div>
+<header class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand">GNI Software <span id="brandsub"></span></div>
+    <div class="langs" id="langs"></div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="steptxt" id="steptxt"></div>
+</div></header>
+<main id="main"></main>
+<nav class="bar" id="bar"><div class="bar-in">
+  <button class="btn sec" id="back" type="button"></button>
+  <span></span>
+  <button class="btn" id="next" type="button"></button>
+</div></nav>
+
+<script>
+/* =====================================================================
+   TƏNZİMLƏMƏLƏR
+   ===================================================================== */
+// Google Apps Script veb tətbiqinin ünvanı (…/exec). Boşdursa, səhifə önizləmə rejimində işləyir.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyF3ftV7NIs1fR_e-TkRk40nH7XsHIb0kOBdtlWeAuMyuQcC7L4w6yHi5GXj2WAi019UA/exec';
+// Hüquqi şəxslərin siyahısı (könüllü). Diqqət: açıq (public) GitHub reposunda bu siyahını hər kəs görə bilər.
+const CLIENTS = [];
+
+/* =====================================================================
+   MƏTNLƏR (AZ / EN / RU)
+   ===================================================================== */
+const LANGS = ['az', 'en', 'ru'];
+const L = (az, en, ru) => ({ az, en, ru });
+const OTHER = () => Object.assign(L('Digər', 'Other', 'Другое'), { other: true });
+
+const UI = {
+  sub: L('· Müştəri məmnuniyyəti sorğusu', '· Client satisfaction survey', '· Опрос удовлетворённости клиентов'),
+  title: L('GNI Software — Müştəri məmnuniyyəti sorğusu', 'GNI Software — Client satisfaction survey', 'GNI Software — Опрос удовлетворённости клиентов'),
+  preview: L('Önizləmə rejimi: cavablar saxlanmır.', 'Preview mode: answers are not saved.', 'Режим предпросмотра: ответы не сохраняются.'),
+  back: L('Geri', 'Back', 'Назад'),
+  next: L('Növbəti', 'Next', 'Далее'),
+  start: L('Sorğuya başla', 'Start the survey', 'Начать опрос'),
+  confirm: L('Təsdiq edirəm', 'I confirm', 'Подтверждаю'),
+  sending: L('Göndərilir…', 'Sending…', 'Отправка…'),
+  required: L('Bu sahə məcburidir', 'This field is required', 'Обязательное поле'),
+  max: L('Ən çox {n} variant seçə bilərsiniz', 'You can choose up to {n} options', 'Можно выбрать не более {n} вариантов'),
+  maxHint: L('Ən çox {n} variant', 'Up to {n} options', 'Не более {n} вариантов'),
+  multiHint: L('Bir neçəsini seçmək olar', 'You can choose several', 'Можно выбрать несколько'),
+  otherReq: L('«Digər» üçün qısa qeyd yazın', 'Please specify “Other”', 'Уточните вариант «Другое»'),
+  otherPh: L('Qeyd edin', 'Please specify', 'Уточните'),
+  addNote: L('+ Qeyd və ya fikir əlavə edin', '+ Add a comment', '+ Добавить комментарий'),
+  notePh: L('Qeydiniz (könüllü)', 'Your comment (optional)', 'Ваш комментарий (необязательно)'),
+  lowPh: L('Nə narahat edir? Problem haradan qaynaqlanır? (könüllü)', 'What is the issue and where does it come from? (optional)', 'В чём проблема и откуда она возникает? (необязательно)'),
+  whyPh: L('Əsas səbəb nədir? (könüllü)', 'What is the main reason? (optional)', 'Какова основная причина? (необязательно)'),
+  answerPh: L('Cavabınız', 'Your answer', 'Ваш ответ'),
+  dk: L('Bilmirəm', 'Don’t know', 'Не знаю'),
+  scaleHint: L('1 — Çox pis · 2 — Pis · 3 — Orta · 4 — Yaxşı · 5 — Əla', '1 — Very poor · 2 — Poor · 3 — Average · 4 — Good · 5 — Excellent', '1 — Очень плохо · 2 — Плохо · 3 — Средне · 4 — Хорошо · 5 — Отлично'),
+  scaleItems: [L('1 — Çox pis', '1 — Very poor', '1 — Очень плохо'), L('2 — Pis', '2 — Poor', '2 — Плохо'), L('3 — Orta', '3 — Average', '3 — Средне'), L('4 — Yaxşı', '4 — Good', '4 — Хорошо'), L('5 — Əla', '5 — Excellent', '5 — Отлично'), L('Bilmirəm / aid deyil', 'Don’t know / not applicable', 'Не знаю / не применимо')],
+  npsLo: L('0 — heç vaxt', '0 — not at all likely', '0 — ни в коем случае'),
+  npsHi: L('10 — mütləq', '10 — extremely likely', '10 — обязательно'),
+  section: L('Bölmə', 'Section', 'Раздел'),
+  time: L('Təxminən 12 dəqiqə', 'About 12 minutes', 'Около 12 минут'),
+  last: L('Son addım', 'Final step', 'Последний шаг'),
+  badge: L('Məxfi sorğu · Korporativ İnkişaf Departamenti', 'Confidential survey · Corporate Development Department', 'Конфиденциальный опрос · Департамент корпоративного развития'),
+  h1: L('Xidmətimizin keyfiyyətini birlikdə yüksəldək', 'Let’s raise the quality of our service together', 'Давайте вместе повысим качество нашего сервиса'),
+  purposeH: L('Sorğunun məqsədi', 'Purpose of the survey', 'Цель опроса'),
+  purpose: L(
+    'Bu sorğu GNI Software-in Korporativ İnkişaf Departamenti tərəfindən keçirilir. Məqsədimiz sizə göstərdiyimiz xidmətin — texniki dəstəyin, proqram təminatının və layihələrin — keyfiyyətini qiymətləndirmək, problemlərin haradan qaynaqlandığını müəyyən etmək və onları kökündən aradan qaldırmaqdır.',
+    'This survey is conducted by the Corporate Development Department of GNI Software. Our aim is to assess the quality of the services we provide you — technical support, software and projects — to identify where problems originate, and to eliminate them at the root.',
+    'Опрос проводится Департаментом корпоративного развития GNI Software. Наша цель — оценить качество предоставляемых вам услуг (техническая поддержка, программное обеспечение и проекты), определить, откуда возникают проблемы, и устранить их причины.'),
+  important: L(
+    'Bu sorğu bizim üçün çox vacib və həssasdır. Açıq və tənqidi fikirləriniz xidmətimizi yaxşılaşdırmaqda bizə ən çox kömək edəcək.',
+    'This survey is very important and sensitive for us. Your open and critical feedback will help us most in improving our service.',
+    'Этот опрос очень важен и чувствителен для нас. Ваши открытые и критические оценки больше всего помогут нам улучшить сервис.'),
+  confH: L('Məxfilik zəmanəti', 'Confidentiality guarantee', 'Гарантия конфиденциальности'),
+  conf: L(
+    'Cavablarınızın məxfi saxlanılacağına və yalnız xidmətin yaxşılaşdırılması üçün istifadə olunacağına zəmanət veririk. Fərdi cavablar üçüncü şəxslərə ötürülməyəcək.',
+    'We guarantee that your answers will be kept confidential and used solely to improve our service. Individual answers will not be shared with third parties.',
+    'Мы гарантируем, что ваши ответы будут храниться конфиденциально и использоваться исключительно для улучшения сервиса. Индивидуальные ответы не передаются третьим лицам.'),
+  howH: L('Necə doldurmalı', 'How to fill it in', 'Как заполнять'),
+  how: L(
+    'Sorğu bir neçə qısa bölmədən ibarətdir və təxminən 12 dəqiqə çəkir. Hər sualın altında qeyd yazmaq imkanı var. Aşağı bal verdikdə qısa izah yazmağınız problemin mənbəyini tapmağa kömək edəcək. Qiymət şkalası:',
+    'The survey has a few short sections and takes about 12 minutes. You can add a comment under every question. When you give a low score, a short explanation helps us find the source of the problem. Rating scale:',
+    'Опрос состоит из нескольких коротких разделов и занимает около 12 минут. Под каждым вопросом можно оставить комментарий. Если вы ставите низкую оценку, краткое пояснение поможет нам найти источник проблемы. Шкала оценок:'),
+  entryH: L('Sorğuya daxil olmaq üçün məlumatlarınızı qeyd edin', 'Please enter your details to start', 'Укажите ваши данные, чтобы начать'),
+  org: L('Hüquqi şəxsin adı', 'Legal entity name', 'Наименование юридического лица'),
+  orgPh: L('Təşkilatın adını yazın və ya seçin', 'Type or select your organization', 'Введите или выберите организацию'),
+  name: L('Adınız və soyadınız', 'Your full name', 'Ваши имя и фамилия'),
+  namePh: L('Ad Soyad', 'First and last name', 'Имя Фамилия'),
+  pos: L('Vəzifəniz', 'Your position', 'Ваша должность'),
+  posPh: L('Vəzifənizi yazın və ya seçin', 'Type or select your position', 'Введите или выберите должность'),
+  positions: [
+    L('İdarə Heyətinin sədri', 'Chairman of the Management Board', 'Председатель правления'),
+    L('İdarə Heyətinin üzvü', 'Member of the Management Board', 'Член правления'),
+    L('Departament rəhbəri', 'Head of Department', 'Руководитель департамента'),
+    L('İT rəhbəri', 'Head of IT', 'Руководитель ИТ'),
+    L('Layihə rəhbəri', 'Project Manager', 'Руководитель проекта'),
+    L('Aparıcı mütəxəssis', 'Lead Specialist', 'Ведущий специалист'),
+    L('Mütəxəssis', 'Specialist', 'Специалист')
+  ],
+  confirmH: L('Təsdiq', 'Confirmation', 'Подтверждение'),
+  confirmLead: L(
+    'Cavablarınızı yoxlamaq üçün geri qayıda bilərsiniz. «Təsdiq edirəm» düyməsini basdıqdan sonra cavablar məxfi şəkildə Korporativ İnkişaf Departamentinə göndəriləcək.',
+    'You can go back to review your answers. After you press “I confirm”, your answers will be sent confidentially to the Corporate Development Department.',
+    'Вы можете вернуться и проверить ответы. После нажатия «Подтверждаю» ответы будут конфиденциально отправлены в Департамент корпоративного развития.'),
+  respondent: L('Respondent', 'Respondent', 'Респондент'),
+  answered: L('cavablandırılıb', 'answered', 'отвечено'),
+  sendErr: L('Göndərmək alınmadı. İnternet bağlantısını yoxlayıb yenidən cəhd edin.', 'Sending failed. Please check your connection and try again.', 'Не удалось отправить. Проверьте подключение и попробуйте снова.'),
+  doneH: L('Təşəkkür edirik!', 'Thank you!', 'Спасибо!'),
+  done: L('Cavablarınız qeydə alındı. Bu sorğuya ayırdığınız vaxt bizim üçün çox dəyərlidir.', 'Your answers have been recorded. We truly value the time you have given us.', 'Ваши ответы получены. Мы очень ценим уделённое вами время.'),
+  donePreview: L('Önizləmə rejimi: cavablar saxlanmadı.', 'Preview mode: answers were not saved.', 'Режим предпросмотра: ответы не сохранены.')
+};
+
+/* =====================================================================
+   SUALLAR
+   Cədvələ dəyərlər həmişə Azərbaycan dilində yazılır (təhlil üçün vahid format).
+   ===================================================================== */
+const SUP = L('Texniki dəstək / SLA', 'Technical support / SLA', 'Техническая поддержка / SLA');
+const DEV = L('Mövcud proqramın inkişafı (yeni funksiyalar, dəyişiklik sorğuları)', 'Development of existing software (new features, change requests)', 'Развитие существующего ПО (новые функции, запросы на изменения)');
+const IMPL = L('Yeni sistemin tətbiqi (layihə)', 'Implementation of a new system (project)', 'Внедрение новой системы (проект)');
+const SYSTEMS = () => [
+  L('Əsas bank sistemi (GNİ Core Banking)', 'Core banking system (GNİ Core Banking)', 'Основная банковская система (GNİ Core Banking)'),
+  L('İnternet və mobil bankçılıq', 'Internet and mobile banking', 'Интернет- и мобильный банкинг'),
+  L('Kredit modulları', 'Lending modules', 'Кредитные модули'),
+  L('Hesabatlılıq və analitika', 'Reporting and analytics', 'Отчётность и аналитика'),
+  OTHER()
+];
+const uses = (...opts) => (ans.A1 || []).some(v => opts.some(o => o.az === v));
+const YES_SERIOUS = ['Bəli, bir neçə dəfə', 'Bəli, bir dəfə'];
+// Eyni bölmədə başqa sualların görünməsini dəyişən suallar
+const TRIGGERS = new Set(['R3', 'G4']);
+
+const STEPS = [
+  { intro: true },
+  { id: 'A', title: L('Xidmətlər və sistemlər', 'Services and systems', 'Услуги и системы'),
+    lead: L('Növbəti bölmələr seçiminizə uyğun göstəriləcək.', 'The following sections will adapt to your choices.', 'Следующие разделы будут показаны в соответствии с вашим выбором.'), qs: [
+    { id: 'A1', type: 'multi', req: true, t: L('Bizimlə hansı xidmətlər üzrə işləyirsiniz?', 'Which of our services do you use?', 'Какими нашими услугами вы пользуетесь?'), o: [SUP, DEV, IMPL, OTHER()] },
+    { id: 'A2', type: 'multi', req: true, t: L('Hansı sistemlərimizdən istifadə edirsiniz?', 'Which of our systems do you use?', 'Какими нашими системами вы пользуетесь?'), o: SYSTEMS() },
+    { id: 'A3', type: 'single', req: true, t: L('Sistemlərimizlə əlaqəniz necədir?', 'How are you involved with our systems?', 'Как вы связаны с нашими системами?'), o: [
+      L('Gündəlik istifadəçiyəm', 'I use them daily', 'Пользуюсь ежедневно'),
+      L('Texniki tərəfdən idarə edirəm (İT)', 'I manage them technically (IT)', 'Сопровождаю технически (ИТ)'),
+      L('Nəzarət edirəm, birbaşa istifadə etmirəm', 'I oversee them but do not use them directly', 'Курирую, но напрямую не пользуюсь')] }
+  ]},
+  { id: 'B', title: L('Ümumi məmnuniyyət', 'Overall satisfaction', 'Общая удовлетворённость'),
+    lead: L('Bizimlə işinizə ümumi baxış.', 'Your overall view of working with us.', 'Ваш общий взгляд на работу с нами.'), qs: [
+    { id: 'B1', type: 'rating', req: true, t: L('GNI Software-in xidmətindən ümumilikdə nə dərəcədə razısınız?', 'Overall, how satisfied are you with GNI Software’s service?', 'Насколько в целом вы удовлетворены сервисом GNI Software?') },
+    { id: 'B2', type: 'nps', req: true, t: L('GNI Software-i oxşar təşkilata tövsiyə etmə ehtimalınız nə qədərdir?', 'How likely are you to recommend GNI Software to a similar organization?', 'Насколько вероятно, что вы порекомендуете GNI Software аналогичной организации?') },
+    { id: 'B3', type: 'single', t: L('Son 12 ayda xidmətimizin keyfiyyəti necə dəyişib?', 'How has the quality of our service changed over the past 12 months?', 'Как изменилось качество нашего сервиса за последние 12 месяцев?'), o: [
+      L('Yaxşılaşıb', 'Improved', 'Улучшилось'), L('Dəyişməyib', 'Stayed the same', 'Не изменилось'), L('Pisləşib', 'Got worse', 'Ухудшилось'), L('Bilmirəm', 'Don’t know', 'Не знаю')], low: [2] },
+    { id: 'B4', type: 'single', req: true, t: L('Bu gün yenidən sistem və xidmət təchizatçısı seçməli olsaydınız, GNI Software-i seçərdinizmi?', 'If you were choosing a system and service provider today, would you choose GNI Software again?', 'Если бы вы сегодня снова выбирали поставщика системы и услуг, выбрали бы вы GNI Software?'), o: [
+      L('Bəli, mütləq', 'Yes, definitely', 'Да, обязательно'), L('Ehtimal ki, bəli', 'Probably yes', 'Скорее да'), L('Ehtimal ki, xeyr', 'Probably not', 'Скорее нет'), L('Xeyr', 'No', 'Нет')], low: [2, 3] }
+  ]},
+  { id: 'C', cond: () => uses(SUP), title: L('Texniki dəstək və SLA xidməti', 'Technical support and SLA', 'Техническая поддержка и SLA'),
+    lead: L('Müraciətlərinizə necə xidmət göstərdiyimiz.', 'How we handle your requests.', 'Как мы обрабатываем ваши обращения.'), qs: [
+    { id: 'C1', type: 'matrix', t: L('Aşağıdakıları qiymətləndirin', 'Please rate the following', 'Оцените следующее'), rows: [
+      ['C1.1', L('Müraciətə reaksiya sürəti', 'Speed of response to requests', 'Скорость реакции на обращения')],
+      ['C1.2', L('Problemlərin həll müddəti', 'Time to resolve problems', 'Срок решения проблем')],
+      ['C1.3', L('SLA öhdəliklərinə əməl olunması', 'Compliance with SLA commitments', 'Соблюдение обязательств по SLA')],
+      ['C1.4', L('Kritik (sistem dayanan) hallarda müdaxilə, o cümlədən iş saatından kənar', 'Response to critical incidents (system down), including outside working hours', 'Реагирование на критические инциденты (остановка системы), в том числе в нерабочее время')],
+      ['C1.5', L('Problemin ilk dəfədən tam həll olunması (müvəqqəti yox)', 'Problems fully resolved the first time (not a workaround)', 'Полное решение проблемы с первого раза (не временное)')],
+      ['C1.6', L('Müraciətin statusu barədə məlumatlandırma', 'Updates on request status', 'Информирование о статусе обращения')],
+      ['C1.7', L('Dəstəyə əlçatanlıq (telefon, e-poçt, sorğu sistemi)', 'Availability of support (phone, email, ticket system)', 'Доступность поддержки (телефон, e-mail, система заявок)')],
+      ['C1.8', L('Eskalasiya: problem uzananda rəhbərliyin müdaxiləsi', 'Escalation: management involvement when a problem drags on', 'Эскалация: подключение руководства при затягивании проблемы')]
+    ]},
+    { id: 'C2', type: 'multi', max: 2, t: L('Müraciətlərinizin əksəriyyəti hansı növ problemlərlə bağlıdır?', 'What type of issues are most of your requests about?', 'С какими проблемами связано большинство ваших обращений?'), o: [
+      L('Proqram xətası', 'Software defects', 'Ошибки в программе'),
+      L('Məlumatların düzgün olmaması', 'Incorrect data', 'Некорректные данные'),
+      L('Performans / ləngimə', 'Performance / slowness', 'Производительность / медленная работа'),
+      L('İstifadə ilə bağlı suallar', 'How-to questions', 'Вопросы по использованию'),
+      L('Tənzimləmə və parametrlər', 'Configuration and settings', 'Настройки и параметры'),
+      L('Hesabatlar', 'Reports', 'Отчёты'),
+      L('İnteqrasiya', 'Integration', 'Интеграция'),
+      OTHER()] },
+    { id: 'C3', type: 'single', t: L('Eyni problemin təkrar yaranması halları nə qədər tez-tezdir?', 'How often does the same problem recur?', 'Как часто повторяется одна и та же проблема?'), o: [
+      L('Demək olar ki, olmur', 'Almost never', 'Почти никогда'), L('Bəzən olur', 'Sometimes', 'Иногда'), L('Tez-tez olur', 'Often', 'Часто')], low: [2] },
+    { id: 'C4', type: 'multi', max: 2, t: L('Müraciətlərinizin həllinə ən çox nə mane olur?', 'What most often gets in the way of resolving your requests?', 'Что чаще всего мешает решению ваших обращений?'), o: [
+      L('Cavab gec gəlir', 'Slow first response', 'Поздний ответ'),
+      L('Problemi ətraflı izah etmək üçün çox vaxt itir', 'Too much time spent explaining the problem', 'Много времени уходит на объяснение проблемы'),
+      L('Konkret məsul şəxs yoxdur, müraciət «itir»', 'No clear owner, requests get lost', 'Нет ответственного, обращение «теряется»'),
+      L('Problem bir əməkdaşdan digərinə ötürülür', 'The problem is passed from one person to another', 'Проблему передают от одного сотрудника к другому'),
+      L('Müvəqqəti həll verilir, kök səbəb aradan qaldırılmır', 'Workarounds instead of fixing the root cause', 'Даётся временное решение, причина не устраняется'),
+      L('Mane olan bir şey yoxdur', 'Nothing gets in the way', 'Ничего не мешает'),
+      OTHER()] }
+  ]},
+  { id: 'D', title: L('Əməkdaşlarımızın xidmət keyfiyyəti', 'Quality of our staff’s service', 'Качество работы наших сотрудников'),
+    lead: L('Sizinlə işləyən komandamız haqqında.', 'About the team working with you.', 'О команде, которая работает с вами.'), qs: [
+    { id: 'D1', type: 'matrix', t: L('Sizinlə işləyən əməkdaşlarımızı qiymətləndirin', 'Please rate the staff who work with you', 'Оцените сотрудников, работающих с вами'), rows: [
+      ['D1.1', L('Texniki peşəkarlıq', 'Technical expertise', 'Техническая компетентность')],
+      ['D1.2', L('Bankçılıq və maliyyə proseslərini (biznesinizi) anlaması', 'Understanding of banking and financial processes (your business)', 'Понимание банковских и финансовых процессов (вашего бизнеса)')],
+      ['D1.3', L('Ehtiyacınızı ilk dəfədən düzgün başa düşməsi', 'Understanding your needs correctly the first time', 'Правильное понимание ваших потребностей с первого раза')],
+      ['D1.4', L('Nəzakət və münasibət', 'Courtesy and attitude', 'Вежливость и отношение')],
+      ['D1.5', L('Məsuliyyət: problemi sona qədər izləməsi', 'Ownership: following a problem through to the end', 'Ответственность: доведение проблемы до конца')],
+      ['D1.6', L('Verdiyi sözü və müddəti tutması', 'Keeping promises and deadlines', 'Выполнение обещаний и сроков')],
+      ['D1.7', L('Proaktivlik: riskləri əvvəlcədən xəbərdar etməsi, təkmilləşdirmə təklif etməsi', 'Proactivity: warning about risks, suggesting improvements', 'Проактивность: предупреждение о рисках, предложения по улучшению')],
+      ['D1.8', L('Başa düşülən və aydın ünsiyyət (şifahi və yazılı)', 'Clear communication (verbal and written)', 'Понятная коммуникация (устная и письменная)')]
+    ]},
+    { id: 'D2', type: 'single', t: L('Xidmətin keyfiyyəti konkret bir əməkdaşdan asılıdırmı?', 'Does service quality depend on one particular person?', 'Зависит ли качество сервиса от конкретного сотрудника?'), h: L('Həmin əməkdaş olmayanda iş ləngiyirmi?', 'Does work slow down when that person is absent?', 'Замедляется ли работа в его отсутствие?'), o: [
+      L('Xeyr, komanda bütöv şəkildə işləyir', 'No, the team works as a whole', 'Нет, команда работает слаженно'), L('Qismən', 'Partly', 'Частично'), L('Bəli, çox asılıdır', 'Yes, very much', 'Да, сильно зависит')], low: [2] },
+    { id: 'D3', type: 'single', t: L('Əməkdaşlarımızın dəyişməsi xidmətin keyfiyyətinə təsir edibmi?', 'Has staff turnover on our side affected service quality?', 'Повлияла ли смена наших сотрудников на качество сервиса?'), o: [
+      L('Xeyr', 'No', 'Нет'), L('Bir az təsir edib', 'Somewhat', 'Немного'), L('Ciddi təsir edib', 'Significantly', 'Существенно'), L('Bilmirəm', 'Don’t know', 'Не знаю')], low: [2] }
+  ]},
+  { id: 'E', title: L('Proqram təminatı və layihələr', 'Software and projects', 'Программное обеспечение и проекты'),
+    lead: L('Sistemin özü və inkişaf işləri.', 'The system itself and development work.', 'Сама система и работы по развитию.'), qs: [
+    { id: 'E1', type: 'matrix', t: L('Proqram təminatının özünü qiymətləndirin', 'Please rate the software itself', 'Оцените само программное обеспечение'), rows: [
+      ['E1.1', L('Sistemin stabilliyi (dayanma, kəsinti olmaması)', 'System stability (no outages or interruptions)', 'Стабильность системы (без сбоев и простоев)')],
+      ['E1.2', L('Sürət və performans (gün sonu, hesabatlar, pik saatlar)', 'Speed and performance (end of day, reports, peak hours)', 'Скорость и производительность (закрытие дня, отчёты, пиковые часы)')],
+      ['E1.3', L('Funksionallığın biznes ehtiyaclarınızı qarşılaması', 'Functionality meets your business needs', 'Соответствие функциональности потребностям бизнеса')],
+      ['E1.4', L('İstifadə rahatlığı (interfeys)', 'Ease of use (interface)', 'Удобство использования (интерфейс)')],
+      ['E1.5', L('Yeni versiyaların keyfiyyəti (yenilənmədən sonra xəta olmaması)', 'Quality of new releases (no errors after updates)', 'Качество новых версий (отсутствие ошибок после обновлений)')],
+      ['E1.6', L('Tənzimləyici tələblərə (Mərkəzi Bank, vergi və s.) vaxtında uyğunlaşdırma', 'Timely compliance with regulatory requirements (central bank, tax, etc.)', 'Своевременная адаптация к требованиям регулятора (центральный банк, налоги и т. д.)')],
+      ['E1.7', L('Digər sistemlərlə inteqrasiya', 'Integration with other systems', 'Интеграция с другими системами')],
+      ['E1.8', L('Sənədləşmə və istifadəçi təlimatları', 'Documentation and user guides', 'Документация и инструкции для пользователей')]
+    ]},
+    { id: 'E2', type: 'matrix', cond: () => uses(DEV, IMPL), t: L('İnkişaf və tətbiq layihələrini qiymətləndirin', 'Please rate development and implementation projects', 'Оцените проекты по развитию и внедрению'), h: L('Son 2 ildəki layihələr üzrə', 'Projects over the past 2 years', 'Проекты за последние 2 года'), rows: [
+      ['E2.1', L('Tələblərin düzgün başa düşülməsi', 'Correct understanding of requirements', 'Правильное понимание требований')],
+      ['E2.2', L('Razılaşdırılmış müddətlərə əməl olunması', 'Meeting agreed deadlines', 'Соблюдение согласованных сроков')],
+      ['E2.3', L('Təhvil verilən işin keyfiyyəti (test olunmuş, xətasız)', 'Quality of delivered work (tested, error-free)', 'Качество сданной работы (протестировано, без ошибок)')],
+      ['E2.4', L('Layihənin gedişi barədə şəffaf hesabat', 'Transparent reporting on project progress', 'Прозрачная отчётность о ходе проекта')],
+      ['E2.5', L('İstifadəçilərə təlim', 'User training', 'Обучение пользователей')]
+    ]},
+    { id: 'E3', type: 'single', cond: () => uses(DEV, IMPL), t: L('Layihələr adətən nə qədər gecikir?', 'How late do projects usually run?', 'Насколько обычно задерживаются проекты?'), o: [
+      L('Vaxtında bitir', 'On time', 'Завершаются в срок'), L('Bir az gecikir (25%-ə qədər)', 'Slightly late (up to 25%)', 'Небольшая задержка (до 25%)'), L('Ciddi gecikir (25%-dən çox)', 'Significantly late (over 25%)', 'Существенная задержка (более 25%)'), L('Bilmirəm', 'Don’t know', 'Не знаю')], low: [2] }
+  ]},
+  { id: 'R', title: L('Problemlərin mənbəyi', 'Where problems originate', 'Источники проблем'),
+    lead: L('Bu bölmə problemlərin kökünü tapmağımıza və onları təkrarlanmamaq üçün aradan qaldırmağımıza kömək edir.', 'This section helps us find the root of problems and fix them so they do not recur.', 'Этот раздел помогает нам найти первопричины проблем и устранить их, чтобы они не повторялись.'), qs: [
+    { id: 'R1', type: 'multi', max: 3, t: L('Sizin fikrinizcə, qarşılaşdığınız problemlər əsasən hansı mərhələdə yaranır?', 'In your view, at which stage do the problems you face mostly arise?', 'На каком этапе, по вашему мнению, чаще всего возникают проблемы?'), o: [
+      L('Tələblərin toplanması və başa düşülməsi', 'Gathering and understanding requirements', 'Сбор и понимание требований'),
+      L('Proqramın hazırlanması (kod xətaları)', 'Software development (code defects)', 'Разработка (ошибки в коде)'),
+      L('Kifayət qədər test edilməməsi', 'Insufficient testing', 'Недостаточное тестирование'),
+      L('Yeni versiyanın quraşdırılması', 'Deployment of new versions', 'Установка новых версий'),
+      L('Performans və infrastruktur', 'Performance and infrastructure', 'Производительность и инфраструктура'),
+      L('Digər sistemlərlə inteqrasiya', 'Integration with other systems', 'Интеграция с другими системами'),
+      L('Müraciətlərin qəbulu və idarə olunması', 'Receiving and handling support requests', 'Приём и обработка обращений'),
+      L('Ünsiyyət və məlumatlandırma', 'Communication and updates', 'Коммуникация и информирование'),
+      L('Sənədləşmə və təlim', 'Documentation and training', 'Документация и обучение'),
+      L('Bizim tərəfimizdəki səbəblər (müştəri tərəfi)', 'Causes on our own side (client side)', 'Причины на нашей стороне (у клиента)'),
+      OTHER()] },
+    { id: 'R2', type: 'multi', t: L('Problemlər ən çox hansı sistemdə olur?', 'In which system do problems occur most often?', 'В какой системе чаще всего возникают проблемы?'), o: SYSTEMS() },
+    { id: 'R3', type: 'single', t: L('Son 12 ayda biznesinizə təsir edən ciddi problem olubmu?', 'In the past 12 months, has there been a serious problem that affected your business?', 'Была ли за последние 12 месяцев серьёзная проблема, повлиявшая на ваш бизнес?'), o: [
+      L('Bəli, bir neçə dəfə', 'Yes, several times', 'Да, несколько раз'), L('Bəli, bir dəfə', 'Yes, once', 'Да, один раз'), L('Xeyr', 'No', 'Нет')] },
+    { id: 'R4', type: 'text', cond: () => YES_SERIOUS.includes(ans.R3), t: L('Ən ciddi problemi qısa təsvir edin: nə baş verdi və nə qədər davam etdi?', 'Briefly describe the most serious problem: what happened and how long did it last?', 'Кратко опишите самую серьёзную проблему: что произошло и как долго это длилось?') },
+    { id: 'R5', type: 'single', cond: () => YES_SERIOUS.includes(ans.R3), t: L('Bu problemin biznesinizə təsiri nə qədər olub?', 'How much did this problem affect your business?', 'Насколько эта проблема повлияла на ваш бизнес?'), o: [
+      L('Kritik — müştəri xidməti dayandı', 'Critical — customer service stopped', 'Критично — обслуживание клиентов остановилось'),
+      L('Ciddi — əməliyyatlar ləngidi', 'Serious — operations slowed down', 'Серьёзно — операции замедлились'),
+      L('Orta — əl ilə həll edildi', 'Moderate — handled manually', 'Умеренно — решили вручную'),
+      L('Az', 'Minor', 'Незначительно')] },
+    { id: 'R6', type: 'single', cond: () => YES_SERIOUS.includes(ans.R3), t: L('Problem həll edildikdən sonra onun kök səbəbi barədə sizə izahat verildimi?', 'After the problem was resolved, were you given an explanation of its root cause?', 'После решения проблемы вам объяснили её первопричину?'), o: [
+      L('Bəli, ətraflı', 'Yes, in detail', 'Да, подробно'), L('Qismən', 'Partly', 'Частично'), L('Xeyr', 'No', 'Нет')], low: [2] },
+    { id: 'R7', type: 'multi', max: 3, t: L('Problemlərin təkrarlanmaması üçün bizdən nə gözləyirsiniz?', 'What do you expect from us to prevent problems from recurring?', 'Что, по-вашему, нам нужно делать, чтобы проблемы не повторялись?'), o: [
+      L('Yeni versiyaların daha yaxşı test edilməsi', 'Better testing of new releases', 'Более тщательное тестирование новых версий'),
+      L('Yeniləmədən əvvəl məlumatlandırma və test mühiti', 'Advance notice and a test environment before updates', 'Предварительное уведомление и тестовая среда перед обновлениями'),
+      L('Daimi məsul menecer', 'A dedicated account manager', 'Постоянный ответственный менеджер'),
+      L('Dövri iş görüşləri', 'Regular review meetings', 'Регулярные рабочие встречи'),
+      L('SLA icrası barədə dövri hesabat', 'Regular SLA performance reports', 'Регулярные отчёты об исполнении SLA'),
+      L('Ciddi hadisələr üzrə kök səbəb hesabatı', 'Root-cause reports for serious incidents', 'Отчёты о первопричинах серьёзных инцидентов'),
+      L('İstifadəçilər üçün təlim', 'Training for users', 'Обучение пользователей'),
+      OTHER()] }
+  ]},
+  { id: 'F', title: L('Gələcək əməkdaşlıq', 'Future cooperation', 'Дальнейшее сотрудничество'),
+    lead: L('Sizin üçün nə vacibdir və bizi nə ilə müqayisə edirsiniz.', 'What matters to you and how we compare.', 'Что для вас важно и как мы выглядим на фоне других.'), qs: [
+    { id: 'F1', type: 'matrix', t: L('Qiymətləndirin', 'Please rate', 'Оцените'), rows: [
+      ['F1.1', L('Müqavilə şərtlərinin çevikliyi', 'Flexibility of contract terms', 'Гибкость условий договора')],
+      ['F1.2', L('Rəhbərliyimizlə əlaqə və əlçatanlıq', 'Access to and contact with our management', 'Доступность нашего руководства')]
+    ]},
+    { id: 'F2', type: 'multi', max: 3, t: L('Sizin üçün ən vacib 3 amili seçin', 'Choose the 3 factors that matter most to you', 'Выберите 3 самых важных для вас фактора'), o: [
+      L('Sistemin stabilliyi', 'System stability', 'Стабильность системы'),
+      L('Dəstəyin sürəti və SLA', 'Support speed and SLA', 'Скорость поддержки и SLA'),
+      L('Əməkdaşların peşəkarlığı', 'Staff expertise', 'Профессионализм сотрудников'),
+      L('Funksionallıq və yeni imkanlar', 'Functionality and new features', 'Функциональность и новые возможности'),
+      L('Tənzimləyici tələblərə vaxtında uyğunlaşma', 'Timely regulatory compliance', 'Своевременное соответствие требованиям регулятора'),
+      L('Layihələrin vaxtında bitməsi', 'Projects delivered on time', 'Своевременное завершение проектов'),
+      L('Texnologiyanın müasirliyi', 'Modern technology', 'Современность технологий'),
+      L('İstifadə rahatlığı', 'Ease of use', 'Удобство использования')] },
+    { id: 'F3', type: 'single', t: L('Başqa təchizatçıya keçməyi düşünürsünüzmü?', 'Are you considering switching to another provider?', 'Рассматриваете ли вы переход к другому поставщику?'), o: [
+      L('Xeyr', 'No', 'Нет'), L('Bəzən bu barədə düşünürük', 'We think about it sometimes', 'Иногда задумываемся'), L('Alternativləri aktiv araşdırırıq', 'We are actively exploring alternatives', 'Активно изучаем альтернативы'), L('Keçmək qərarı artıq verilib', 'The decision to switch has been made', 'Решение о переходе уже принято')], low: [2, 3] },
+    { id: 'F4', type: 'multi', max: 3, t: L('Bizdən imtina etməyinizə nə səbəb ola bilər?', 'What could lead you to stop working with us?', 'Что может стать причиной отказа от нашего сотрудничества?'), o: [
+      L('Sistemdə tez-tez problemlər', 'Frequent system problems', 'Частые проблемы в системе'),
+      L('Dəstəyin ləng olması', 'Slow support', 'Медленная поддержка'),
+      L('Əməkdaşların səviyyəsi', 'Staff competence', 'Уровень сотрудников'),
+      L('Lazım olan funksiyanın olmaması', 'Missing functionality we need', 'Отсутствие нужной функциональности'),
+      L('Layihələrin gecikməsi', 'Project delays', 'Задержки проектов'),
+      L('Köhnəlmiş texnologiya', 'Outdated technology', 'Устаревшие технологии'),
+      L('Rəqibin daha yaxşı təklifi', 'A better offer from a competitor', 'Лучшее предложение конкурента'),
+      L('Qrup / səhmdar qərarı (bizə aid olmayan səbəb)', 'Group / shareholder decision (unrelated to us)', 'Решение группы / акционеров (не связано с нами)'),
+      OTHER()] },
+    { id: 'F5', type: 'grid', t: L('Rəqiblərlə müqayisədə biz necəyik?', 'How do we compare with competitors?', 'Как мы выглядим по сравнению с конкурентами?'), cols: [
+      L('Rəqiblərdən yaxşıyıq', 'Better', 'Лучше'), L('Eyniyik', 'Same', 'Так же'), L('Rəqiblərdən zəifik', 'Weaker', 'Хуже'), L('Bilmirəm', 'Don’t know', 'Не знаю')], low: [2], rows: [
+      ['F5.1', L('Proqram təminatı', 'Software', 'Программное обеспечение')],
+      ['F5.2', L('Dəstək xidməti', 'Support service', 'Служба поддержки')],
+      ['F5.3', L('Yerli bazarı və tələbləri bilmək', 'Knowledge of the local market and requirements', 'Знание местного рынка и требований')]
+    ]}
+  ]},
+  { id: 'G', title: L('Açıq suallar', 'Open questions', 'Открытые вопросы'),
+    lead: L('Könüllüdür, amma ən dəyərli məlumat məhz buradan gəlir.', 'Optional, but this is where the most valuable insights come from.', 'Необязательно, но именно здесь мы получаем самые ценные сведения.'), qs: [
+    { id: 'G1', type: 'text', t: L('GNI Software-də bir şeyi dərhal dəyişmək imkanınız olsaydı, bu nə olardı?', 'If you could change one thing at GNI Software right away, what would it be?', 'Если бы вы могли сразу изменить одну вещь в GNI Software, что бы это было?') },
+    { id: 'G2', type: 'text', t: L('Bizim ən güclü tərəfimiz nədir, nəyi mütləq qorumalıyıq?', 'What is our greatest strength, and what must we keep?', 'В чём наша сильная сторона и что нам обязательно нужно сохранить?') },
+    { id: 'G3', type: 'text', t: L('Əlavə fikir, təklif və ya şikayətiniz varmı?', 'Any other comments, suggestions or complaints?', 'Есть ли у вас другие замечания, предложения или жалобы?') },
+    { id: 'G4', type: 'single', t: L('Nəticələr və görüləcək tədbirlər barədə sizinlə əlaqə saxlamağımızı istəyirsinizmi?', 'Would you like us to contact you about the results and the actions we take?', 'Хотите, чтобы мы связались с вами по итогам опроса и принятым мерам?'), o: [
+      L('Bəli', 'Yes', 'Да'), L('Xeyr', 'No', 'Нет')] },
+    { id: 'G5', type: 'line', cond: () => ans.G4 === 'Bəli', t: L('Əlaqə üçün telefon və ya e-poçt', 'Phone or email for contact', 'Телефон или e-mail для связи') }
+  ]},
+  { confirm: true }
+];
+
+/* =====================================================================
+   MƏNTİQ
+   ===================================================================== */
+const ans = {}, notes = {}, others = {};
+const meta = { org: '', name: '', pos: '', hp: '' };
+let idx = 0, sent = false, sending = false;
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(q)) return q;
+  const n = (navigator.language || 'az').slice(0, 2).toLowerCase();
+  return n === 'ru' ? 'ru' : n === 'en' ? 'en' : 'az';
+})();
+const sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+
+const main = document.getElementById('main');
+const btnBack = document.getElementById('back');
+const btnNext = document.getElementById('next');
+const isPreview = () => !ENDPOINT;
+
+const T = o => (o && typeof o === 'object') ? (o[lang] || o.az) : (o == null ? '' : String(o));
+const fmt = (o, n) => T(o).replace('{n}', n);
+const val = o => typeof o === 'object' ? o.az : o;
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const visSteps = () => STEPS.filter(s => !s.cond || s.cond());
+const visQs = s => (s.qs || []).filter(q => !q.cond || q.cond());
+const filled = v => Array.isArray(v) ? v.length > 0 : (v !== undefined && v !== null && String(v).trim() !== '');
+
+/* ---- dil ---- */
+function renderLangs() {
+  const box = document.getElementById('langs');
+  box.innerHTML = '';
+  LANGS.forEach(l => {
+    const b = el('button', l === lang ? 'on' : '', l.toUpperCase());
+    b.type = 'button';
+    b.addEventListener('click', () => { if (l !== lang) { lang = l; render(true); } });
+    box.append(b);
+  });
+}
+
+/* ---- qeyd sahəsi ---- */
+function noteArea(id) {
+  const w = el('div', 'note');
+  const b = el('button', 'note-btn', T(UI.addNote));
+  b.type = 'button';
+  const ta = el('textarea');
+  ta.rows = 2; ta.maxLength = 2000;
+  ta.placeholder = T(UI.notePh);
+  ta.value = notes[id] || '';
+  ta.addEventListener('input', () => { notes[id] = ta.value; });
+  const has = !!(notes[id] && notes[id].trim());
+  ta.hidden = !has; b.hidden = has;
+  b.addEventListener('click', () => { open(); ta.focus(); });
+  function open(ph) { b.hidden = true; ta.hidden = false; if (ph && !ta.value) ta.placeholder = T(ph); }
+  w.append(b, ta);
+  w.open = open;
+  return w;
+}
+
+/* ---- düymə şkalası ---- */
+function scale(id, items, onPick) {
+  const w = el('div', 'scale');
+  items.forEach(o => {
+    const b = el('button', o.na ? 'na' : '', o.label);
+    b.type = 'button';
+    if (ans[id] === o.v) b.classList.add('on');
+    b.addEventListener('click', () => {
+      ans[id] = o.v;
+      w.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      clearErr(id);
+      if (onPick) onPick(o);
+    });
+    w.append(b);
+  });
+  return w;
+}
+const rating = () => [1, 2, 3, 4, 5].map(v => ({ v, label: String(v) })).concat([{ v: 'Bilmirəm', label: T(UI.dk), na: true }]);
+
+/* ---- seçim sualları ---- */
+function choice(q, note) {
+  const multi = q.type === 'multi';
+  const w = el('div', 'opts');
+  q.o.forEach((o, i) => {
+    const v = o.az;
+    const lab = el('label', 'opt');
+    const inp = document.createElement('input');
+    inp.type = multi ? 'checkbox' : 'radio';
+    inp.name = q.id;
+    inp.checked = multi ? (ans[q.id] || []).includes(v) : ans[q.id] === v;
+    lab.classList.toggle('on', inp.checked);
+    lab.append(inp, el('span', null, T(o)));
+    w.append(lab);
+    if (o.other) {
+      const other = el('input');
+      other.type = 'text'; other.maxLength = 300;
+      other.placeholder = T(UI.otherPh);
+      other.value = others[q.id] || '';
+      other.hidden = !inp.checked;
+      other.addEventListener('input', () => { others[q.id] = other.value; });
+      w.append(other);
+    }
+    inp.addEventListener('change', () => {
+      if (multi) {
+        let arr = (ans[q.id] || []).slice();
+        if (inp.checked) {
+          if (q.max && arr.length >= q.max) {
+            inp.checked = false;
+            showErr(q.id, fmt(UI.max, q.max));
+            return;
+          }
+          arr.push(v);
+        } else arr = arr.filter(x => x !== v);
+        const order = q.o.map(x => x.az);
+        ans[q.id] = arr.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      } else ans[q.id] = v;
+      w.querySelectorAll('label.opt').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+      w.querySelectorAll('input[type=text]').forEach(t => {
+        const lbl = t.previousElementSibling;
+        t.hidden = !(lbl && lbl.querySelector('input').checked);
+      });
+      clearErr(q.id);
+      if (TRIGGERS.has(q.id)) { render(true); return; }
+      if (inp.checked && q.low && q.low.includes(i)) note.open(UI.whyPh);
+    });
+  });
+  return w;
+}
+
+/* ---- sual kartı ---- */
+function renderQ(q) {
+  const box = el('div', 'q');
+  box.dataset.q = q.id;
+  const t = el('div', 'qt', `${q.id}. ${T(q.t)}`);
+  if (q.req) t.append(el('span', 'req', ' *'));
+  box.append(t);
+  const hint = q.h ? T(q.h) : q.type === 'matrix' ? T(UI.scaleHint)
+    : q.type === 'multi' ? (q.max ? fmt(UI.maxHint, q.max) : T(UI.multiHint)) : '';
+  if (hint) box.append(el('div', 'qh', hint));
+  if (q.type === 'matrix' && q.h) box.append(el('div', 'qh', T(UI.scaleHint)));
+
+  if (q.type === 'matrix' || q.type === 'grid') {
+    q.rows.forEach(([rid, label]) => {
+      const row = el('div', 'row');
+      row.dataset.q = rid;
+      row.append(el('div', null, T(label)));
+      const note = noteArea(rid);
+      const picker = q.type === 'matrix'
+        ? scale(rid, rating(), o => { if (typeof o.v === 'number' && o.v <= 3) note.open(UI.lowPh); })
+        : scale(rid, q.cols.map((c, i) => ({ v: c.az, label: T(c), i })), o => { if (q.low && q.low.includes(o.i)) note.open(UI.lowPh); });
+      row.append(picker, note);
+      box.append(row);
+    });
+    return box;
+  }
+
+  if (q.type === 'text' || q.type === 'line') {
+    const f = el(q.type === 'text' ? 'textarea' : 'input');
+    if (q.type === 'text') f.rows = 3; else f.type = 'text';
+    f.maxLength = q.type === 'text' ? 3000 : 200;
+    f.placeholder = T(UI.answerPh);
+    f.value = ans[q.id] || '';
+    f.addEventListener('input', () => { ans[q.id] = f.value; });
+    box.append(f);
+    return box;
+  }
+
+  const note = noteArea(q.id);
+  if (q.type === 'rating') {
+    box.append(el('div', 'qh', T(UI.scaleHint)));
+    box.append(scale(q.id, rating(), o => { if (typeof o.v === 'number' && o.v <= 3) note.open(UI.whyPh); }));
+  } else if (q.type === 'nps') {
+    box.append(scale(q.id, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => ({ v, label: String(v) })), o => { if (o.v <= 6) note.open(UI.whyPh); }));
+    const lg = el('div', 'nps-legend');
+    lg.append(el('span', null, T(UI.npsLo)), el('span', null, T(UI.npsHi)));
+    box.append(lg);
+  } else {
+    box.append(choice(q, note));
+  }
+  box.append(note);
+  return box;
+}
+
+/* ---- xəta mesajları ---- */
+function cardOf(id) {
+  const box = main.querySelector(`[data-q="${id}"]`);
+  return box ? (box.closest('.q') || box) : null;
+}
+function showErr(id, msg) {
+  const card = cardOf(id);
+  if (!card) return;
+  card.classList.add('err');
+  let m = card.querySelector('.errmsg');
+  if (!m) { m = el('div', 'errmsg'); card.append(m); }
+  m.textContent = msg;
+}
+function clearErr(id) {
+  const card = cardOf(id);
+  if (!card) return;
+  card.classList.remove('err');
+  const m = card.querySelector('.errmsg');
+  if (m) m.remove();
+}
+
+/* ---- səhifələr ---- */
+function render(keepScroll) {
+  document.documentElement.lang = lang;
+  document.title = T(UI.title);
+  document.getElementById('brandsub').textContent = T(UI.sub);
+  const pv = document.getElementById('preview');
+  pv.hidden = !isPreview();
+  pv.textContent = T(UI.preview);
+  renderLangs();
+  btnBack.textContent = T(UI.back);
+  if (sent) { renderDone(); return; }
+
+  const steps = visSteps();
+  if (idx > steps.length - 1) idx = steps.length - 1;
+  const s = steps[idx];
+  const total = steps.length - 2;
+  const y = window.scrollY;
+  main.innerHTML = '';
+  document.getElementById('prog').style.width = `${Math.round(idx / (steps.length - 1) * 100)}%`;
+  document.getElementById('steptxt').textContent =
+    s.intro ? T(UI.time) : s.confirm ? T(UI.last) : `${T(UI.section)} ${idx} / ${total}`;
+
+  if (s.intro) renderIntro();
+  else if (s.confirm) renderConfirm(steps);
+  else {
+    main.append(el('h2', null, T(s.title)));
+    if (s.lead) main.append(el('p', 'lead', T(s.lead)));
+    visQs(s).forEach(q => main.append(renderQ(q)));
+  }
+  btnBack.hidden = idx === 0;
+  btnNext.textContent = s.intro ? T(UI.start) : s.confirm ? T(UI.confirm) : T(UI.next);
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+
+function renderIntro() {
+  main.append(el('div', 'badge', T(UI.badge)));
+  main.append(el('h1', null, T(UI.h1)));
+  main.append(el('h3', null, T(UI.purposeH)));
+  main.append(el('p', null, T(UI.purpose)));
+  main.append(el('p', null, T(UI.important)));
+  const n = el('div', 'notice');
+  n.append(el('strong', null, T(UI.confH)), document.createTextNode(T(UI.conf)));
+  main.append(n);
+  main.append(el('h3', null, T(UI.howH)));
+  main.append(el('p', null, T(UI.how)));
+  const lg = el('div', 'legend-box');
+  UI.scaleItems.forEach(x => lg.append(el('span', null, T(x))));
+  main.append(lg);
+
+  main.append(el('h3', null, T(UI.entryH)));
+  const box = el('div', 'q');
+  box.dataset.q = 'entry';
+  const field = (key, label, ph, list) => {
+    const lab = el('label', 'f');
+    lab.append(document.createTextNode(T(label)), el('span', 'req', ' *'));
+    const inp = el('input');
+    inp.type = 'text'; inp.maxLength = 200;
+    inp.placeholder = T(ph);
+    inp.value = meta[key];
+    inp.dataset.meta = key;
+    inp.autocomplete = key === 'name' ? 'name' : key === 'org' ? 'organization' : 'organization-title';
+    if (list && list.length) {
+      const dl = el('datalist');
+      dl.id = 'dl-' + key;
+      list.forEach(x => { const o = el('option'); o.value = x; dl.append(o); });
+      inp.setAttribute('list', dl.id);
+      box.append(dl);
+    }
+    inp.addEventListener('input', () => { meta[key] = inp.value; clearErr('entry'); });
+    lab.append(inp);
+    box.append(lab);
+  };
+  field('org', UI.org, UI.orgPh, CLIENTS);
+  field('name', UI.name, UI.namePh, null);
+  field('pos', UI.pos, UI.posPh, UI.positions.map(T));
+  const hp = el('input', 'hp');
+  hp.type = 'text'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+  hp.addEventListener('input', () => { meta.hp = hp.value; });
+  box.append(hp);
+  main.append(box);
+}
+
+function renderConfirm(steps) {
+  main.append(el('h2', null, T(UI.confirmH)));
+  main.append(el('p', 'lead', T(UI.confirmLead)));
+  const who = el('div', 'notice');
+  who.append(el('strong', null, T(UI.respondent)), document.createTextNode(`${meta.name.trim()} — ${meta.pos.trim()}, ${meta.org.trim()}`));
+  main.append(who);
+  const ul = el('ul', 'summary');
+  steps.filter(s => s.qs).forEach(s => {
+    let all = 0, done = 0;
+    visQs(s).forEach(q => {
+      if (q.rows) q.rows.forEach(([rid]) => { all++; if (filled(ans[rid])) done++; });
+      else { all++; if (filled(ans[q.id])) done++; }
+    });
+    const li = el('li');
+    li.append(el('span', null, T(s.title)), el('span', null, `${done} / ${all} ${T(UI.answered)}`));
+    ul.append(li);
+  });
+  main.append(ul);
+  const m = el('div', 'errmsg');
+  m.id = 'senderr'; m.hidden = true;
+  main.append(m);
+}
+
+function renderDone() {
+  main.innerHTML = '';
+  document.getElementById('bar').hidden = true;
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('steptxt').textContent = '';
+  const d = el('div', 'done');
+  d.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6f4ec"/><path d="M20 33l8 8 16-18" fill="none" stroke="#1f7a4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  d.append(el('h1', null, T(UI.doneH)));
+  d.append(el('p', null, T(isPreview() ? UI.donePreview : UI.done)));
+  main.append(d);
+  window.scrollTo(0, 0);
+}
+
+/* ---- yoxlama ---- */
+function validateEntry() {
+  const missing = ['org', 'name', 'pos'].filter(k => meta[k].trim().length < 2);
+  if (!missing.length) return true;
+  showErr('entry', T(UI.required));
+  const f = main.querySelector(`[data-meta="${missing[0]}"]`);
+  if (f) f.focus();
+  return false;
+}
+function validate(s) {
+  let first = null;
+  visQs(s).forEach(q => {
+    if (q.req && !filled(ans[q.id])) { showErr(q.id, T(UI.required)); first = first || q.id; }
+    const v = ans[q.id];
+    const otherPicked = Array.isArray(v) ? v.includes('Digər') : v === 'Digər';
+    if (otherPicked && !filled(others[q.id])) { showErr(q.id, T(UI.otherReq)); first = first || q.id; }
+  });
+  if (first) main.querySelector(`[data-q="${first}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return !first;
+}
+
+/* ---- toplama və göndərmə ---- */
+const short = t => t.length > 70 ? t.slice(0, 67) + '…' : t;
+function collect() {
+  const out = [
+    ['M0 ID', sid],
+    ['M1 Hüquqi şəxs', meta.org.trim()],
+    ['M2 Ad, soyad', meta.name.trim()],
+    ['M3 Vəzifə', meta.pos.trim()],
+    ['M4 Dil', lang.toUpperCase()]
+  ];
+  STEPS.forEach(s => (s.qs || []).forEach(q => {
+    const vis = (!s.cond || s.cond()) && (!q.cond || q.cond());
+    if (q.rows) {
+      q.rows.forEach(([rid, label]) => {
+        out.push([`${rid} ${short(label.az)}`, vis && filled(ans[rid]) ? ans[rid] : '']);
+        out.push([`${rid} qeyd`, vis ? (notes[rid] || '').trim() : '']);
+      });
+      return;
+    }
+    let v = ans[q.id];
+    const withOther = x => x === 'Digər' && filled(others[q.id]) ? `Digər: ${others[q.id].trim()}` : x;
+    if (Array.isArray(v)) v = v.map(withOther).join('; ');
+    else if (v !== undefined) v = withOther(v);
+    out.push([`${q.id} ${short(q.t.az)}`, vis && filled(v) ? (typeof v === 'string' ? v.trim() : v) : '']);
+    if (q.type !== 'text' && q.type !== 'line') out.push([`${q.id} qeyd`, vis ? (notes[q.id] || '').trim() : '']);
+  }));
+  return out;
+}
+
+function submit() {
+  if (sending) return;
+  sending = true;
+  btnNext.disabled = true; btnBack.disabled = true;
+  btnNext.textContent = T(UI.sending);
+  const ok = () => { sent = true; renderDone(); };
+  const fail = () => {
+    sending = false;
+    btnNext.disabled = false; btnBack.disabled = false;
+    btnNext.textContent = T(UI.confirm);
+    const m = document.getElementById('senderr');
+    if (m) { m.hidden = false; m.textContent = T(UI.sendErr); }
+  };
+  if (meta.hp) { setTimeout(ok, 400); return; }          // bot
+  if (isPreview()) { setTimeout(ok, 400); return; }
+  fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(collect())
+  })
+    .then(r => r.json())
+    .then(j => (j && j.ok) ? ok() : fail())
+    .catch(fail);
+}
+
+btnNext.addEventListener('click', () => {
+  const s = visSteps()[idx];
+  if (s.intro && !validateEntry()) return;
+  if (s.confirm) { submit(); return; }
+  if (s.qs && !validate(s)) return;
+  idx++;
+  render();
+});
+btnBack.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+window.addEventListener('beforeunload', e => {
+  if (!sent && (Object.keys(ans).length || meta.org)) { e.preventDefault(); e.returnValue = ''; }
+});
+
+render();
+</script>
+</body>
+</html>
